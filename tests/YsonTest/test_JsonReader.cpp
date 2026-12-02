@@ -116,7 +116,7 @@ namespace
     {
         JsonReader reader(text.data(), text.size());
         Y_ASSERT(reader.nextValue());
-        bool value;
+        T value;
         Y_ASSERT(!reader.read(value));
     }
 

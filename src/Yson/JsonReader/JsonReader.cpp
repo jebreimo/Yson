@@ -233,7 +233,7 @@ namespace Yson
         assertStateIsKeyOrValue();
         if (currentTokenIsValue())
         {
-            return m_Members->tokenizer.tokenString() ==     "null";
+            return m_Members->tokenizer.token() == "null";
         }
         return false;
     }
@@ -243,13 +243,13 @@ namespace Yson
         assertStateIsKeyOrValue();
         if (currentTokenIsValue())
         {
-            if (m_Members->tokenizer.tokenString() == "true")
+            if (m_Members->tokenizer.token() == "true")
             {
                 value = true;
                 return true;
             }
-            if (m_Members->tokenizer.tokenString() == "false"
-                || m_Members->tokenizer.tokenString() == "null")
+            if (m_Members->tokenizer.token() == "false"
+                || m_Members->tokenizer.token() == "null")
             {
                 value = false;
                 return true;
@@ -333,11 +333,11 @@ namespace Yson
     {
         assertStateIsKeyOrValue();
         auto tokenType = m_Members->tokenizer.tokenType();
+        auto token = m_Members->tokenizer.token();
         if (tokenType == JsonTokenType::VALUE)
-            return parse(m_Members->tokenizer.token(), value, true);
+            return parse(token, value, true);
         if (tokenType == JsonTokenType::STRING)
         {
-            auto token = m_Members->tokenizer.token();
             if (token.size() == 1)
             {
                 value = token[0];
@@ -345,10 +345,9 @@ namespace Yson
             }
             if (token.size() > 1)
             {
-                auto tokenString = m_Members->tokenizer.tokenString();
-                if (hasEscapedCharacters(tokenString))
+                if (hasEscapedCharacters(token))
                 {
-                    tokenString = unescape(tokenString);
+                    auto tokenString = unescape(token);
                     if (tokenString.size() == 1)
                     {
                         value = tokenString.front();

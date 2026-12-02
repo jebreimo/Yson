@@ -35,7 +35,7 @@ namespace Yson
                 return {};
             }
 
-            if (!isdigit(str[i]))
+            if (!isdigit(static_cast<unsigned char>(str[i])))
             {
                 // Get the integer value
                 if (str == "null")
