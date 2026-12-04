@@ -7,11 +7,15 @@
 ##****************************************************************************
 cmake_minimum_required(VERSION 3.16)
 
+set(CMAKE_FOLDER "external")
+
 include(FetchContent)
 FetchContent_Declare(ytest
     GIT_REPOSITORY "https://github.com/jebreimo/Ytest.git"
     GIT_TAG v0.2.4)
 FetchContent_MakeAvailable(ytest)
+
+unset(CMAKE_FOLDER)
 
 add_executable(YsonTest
     main.cpp

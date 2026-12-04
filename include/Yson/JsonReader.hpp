@@ -115,6 +115,8 @@ namespace Yson
 
         bool readBinary(void* buffer, size_t& size) override;
 
+        bool readRaw(std::string& value) const;
+
         JsonItem readItem() override;
 
         [[nodiscard]]

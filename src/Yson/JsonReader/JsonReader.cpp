@@ -399,6 +399,17 @@ namespace Yson
         return readBase64(value);
     }
 
+    bool JsonReader::readRaw(std::string& value) const
+    {
+        assertStateIsKeyOrValue();
+        if (currentTokenIsValueOrString())
+        {
+            value = m_Members->tokenizer.rawToken();
+            return true;
+        }
+        return false;
+    }
+
     JsonItem JsonReader::readArray() // NOLINT(*-no-recursion)
     {
         std::vector<JsonItem> values;

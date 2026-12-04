@@ -6,7 +6,7 @@
 ## License text is included with the source distribution.
 ##****************************************************************************
 cmake_minimum_required(VERSION 3.16)
-project(Yson VERSION 1.5.0 LANGUAGES CXX)
+project(Yson VERSION 1.5.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 
@@ -16,6 +16,7 @@ if (NOT DEFINED YSON_MASTER_PROJECT)
         set(YSON_MASTER_PROJECT ON)
     else ()
         set(YSON_MASTER_PROJECT OFF)
+        message("Using Yson ${PROJECT_VERSION}")
     endif ()
 endif ()
 
@@ -24,6 +25,8 @@ option(YSON_BUILD_TEST "Build tests" ${YSON_MASTER_PROJECT})
 
 # Install option
 option(YSON_INSTALL "Generate the install target" ${YSON_MASTER_PROJECT})
+
+option(YSON_BUILD_EXTRAS "Build the extras" ${YSON_MASTER_PROJECT})
 
 include(GNUInstallDirs)
 
@@ -182,6 +185,10 @@ set_target_properties(Yson
     )
 
 add_library(Yson::Yson ALIAS Yson)
+
+if (YSON_BUILD_EXTRAS)
+    add_subdirectory(extras)
+endif ()
 
 add_subdirectory(docs/doxygen EXCLUDE_FROM_ALL)
 

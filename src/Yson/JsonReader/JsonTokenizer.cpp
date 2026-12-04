@@ -55,10 +55,8 @@ namespace Yson
             case JsonTokenType::COLON:
             case JsonTokenType::COMMA:
             case JsonTokenType::VALUE:
-                m_ColumnNumber += m_TokenEnd - m_TokenStart;
-                return true;
             case JsonTokenType::STRING:
-                m_ColumnNumber += m_TokenEnd-- - m_TokenStart++;
+                m_ColumnNumber += m_TokenEnd - m_TokenStart;
                 return true;
             case JsonTokenType::INTERNAL_MULTILINE_STRING:
                 addLinesAndColumns(m_LineNumber, m_ColumnNumber,
@@ -94,7 +92,14 @@ namespace Yson
 
     std::string_view JsonTokenizer::token() const
     {
-        return {m_TokenStart, size_t(m_TokenEnd - m_TokenStart)};
+        if (m_TokenType == JsonTokenType::STRING)
+            return {m_TokenStart + 1, static_cast<size_t>(m_TokenEnd - m_TokenStart) - 2};
+        return {m_TokenStart, static_cast<size_t>(m_TokenEnd - m_TokenStart)};
+    }
+
+    std::string_view JsonTokenizer::rawToken() const
+    {
+        return {m_TokenStart, static_cast<size_t>(m_TokenEnd - m_TokenStart)};
     }
 
     std::string JsonTokenizer::tokenString() const
@@ -200,9 +205,8 @@ namespace Yson
     void JsonTokenizer::removeLineContinuations()
     {
         assert(m_TokenEnd - m_TokenStart >= 2);
-        ++m_TokenStart;
         auto from = &m_Buffer[0] + (m_TokenStart - m_Buffer.data());
-        auto to = &m_Buffer[0] + (m_TokenEnd - m_Buffer.data()) - 1;
+        const auto to = &m_Buffer[0] + (m_TokenEnd - m_Buffer.data());
         auto next = findLineContinuation(from, to);
         auto dst = next.first;
         from = next.second;

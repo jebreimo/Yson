@@ -37,6 +37,8 @@ namespace Yson
 
         [[nodiscard]] std::string_view token() const;
 
+        [[nodiscard]] std::string_view rawToken() const;
+
         [[nodiscard]] std::string tokenString() const;
 
         [[nodiscard]] const std::string& fileName() const;
